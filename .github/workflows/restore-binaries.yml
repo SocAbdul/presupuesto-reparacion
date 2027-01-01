@@ -1,0 +1,27 @@
+name: Restaurar archivos binarios
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/restore-binaries.yml']
+permissions:
+  contents: write
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Restaurar y verificar imágenes
+        run: |
+          mkdir -p icons docs
+          base64 -d '.binary-transfer/documento.png.b64' > 'docs/documento.png'
+          echo 'eec1be69084680c40e8e43c5cc7ac9048a80f709113d1110d227ef321e450c4e  docs/documento.png' | sha256sum -c -
+          base64 -d '.binary-transfer/icon-192.png.b64' > 'icons/icon-192.png'
+          echo 'a5f903f555413536febf8d69c80a30e92cd4697272d860d19486819d1fe3af30  icons/icon-192.png' | sha256sum -c -
+          base64 -d '.binary-transfer/icon-512.png.b64' > 'icons/icon-512.png'
+          echo '62d093f7f4a86397894e72cd765052b692d533a1fb41220a772352df1a4fb20b  icons/icon-512.png' | sha256sum -c -
+          git rm -r .binary-transfer
+          git add icons docs
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Añadir imágenes originales'
+          git push origin HEAD:main

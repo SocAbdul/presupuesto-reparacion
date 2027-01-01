@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Presupuestos y órdenes de reparación de móviles. Funciona sin registro y guarda los datos solo en tu navegador.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="theme-color" content="#123c3a">
+  <title>Presupuesto de reparación</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./vendor/qrcode.js" defer></script>
+  <script src="./core.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#app">Saltar al contenido</a>
+  <div id="shell">
+    <header class="top">
+      <div class="top-inner">
+        <button class="brand" data-action="nav" data-view="list"><span class="brand-mark" aria-hidden="true">PR</span><span><strong id="brand-name">Taller</strong><small>Presupuestos y reparaciones</small></span></button>
+        <nav aria-label="Navegación principal">
+          <button data-action="nav" data-view="list">Órdenes</button>
+          <button data-action="nav" data-view="shop">Mi tienda</button>
+          <button data-action="nav" data-view="data">Copias y datos</button>
+        </nav>
+        <span id="connection" class="connection"></span>
+      </div>
+    </header>
+    <main id="app" tabindex="-1"><p>Cargando…</p></main>
+    <footer>Sin cuenta. Tus datos se guardan únicamente en este navegador.</footer>
+  </div>
+  <section id="print-area" aria-hidden="true"></section>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <input type="file" id="import-file" accept=".json,application/json" hidden>
+  <noscript>Activa JavaScript para usar esta herramienta.</noscript>
+</body>
+</html>
